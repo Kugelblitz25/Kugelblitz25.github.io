@@ -127,3 +127,11 @@ Windows | Linux
 [![Email](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kugelblitz253@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-255E63?style=for-the-badge&logo=About.me&logoColor=white)](https://kugelblitz25.github.io/)
 [![Blogs](https://img.shields.io/badge/Blogs-0F172A?style=for-the-badge&logo=markdown&logoColor=white)](https://kugelblitz25.github.io/blogs/index.html)
+
+## Blog index hook
+
+The blog archive is regenerated automatically when blog posts are staged for a commit. Enable the repository's tracked hook once with:
+
+```sh
+git config core.hooksPath .githooks
+```

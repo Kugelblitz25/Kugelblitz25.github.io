@@ -1,0 +1,168 @@
+\documentclass[20pt]{article}
+\usepackage{resume}
+
+
+\begin{document}
+  \header{Vighnesh Nayak}{vighneshnayak203@gmail.com}{+91 7975804453}{vighnesh-hareesh-nayak}{Kugelblitz25}
+  \sectionHead{Education}
+    \project{B.Tech with Honors in Mechanical Engineering}{CPI: 8.57/10}{2021-25}{Indian Institute of Technology, Bombay}
+        \begin{points}
+          \item Minor in \textbf{Artificial Intelligence and Data Science} from \textbf{C-MInDS} department.
+        \end{points}
+  
+   % \sectionHead{Scholastic Achievements}
+   %      \begin{points}
+   %          \item Among {\bf Top 2.3 percentile}  in {\bf IIT JEE-Advanced} among 150K candidates from all over India \prtime{2021}
+   %          \item Secured {\bf 98.93 percentile} in {\bf JEE-Mains} among 1.18 million candidates across India \prtime{2021}
+   %          \item Secured a rank of \textbf{123} in {\bf K-CET} conducted by Karnataka Examination Authority among 200K candidates \prtime{2021}
+   %          \item  Awarded {\bf Student Of the Year} for the batch of 2019 by {\bf Siddhivinayak High School, Siddapur} \prtime{2019}
+   %      \end{points}
+   %
+    \sectionHead{Professional Experience}
+        \project{Associate Software Developer}{Full Time}{July 2025-Present}{BlueYonder Private Limited}
+        \begin{points} 
+            \item Developed \textbf{Spring Boot} REST APIs for paginated, multi-dimensional retrieval of supply-chain data from \textbf{Snowflake}.
+            \item Optimized query performance by replacing N+1 patterns with single dynamic join query using \textbf{JPA Criteria API}.
+            \item Built \textbf{multi-datasource} architecture with request-scoped \textbf{dynamic schema switching} for tenant-level isolation.
+            \item Orchestrated \textbf{CI/CD} pipelines using \textbf{Docker} and \textbf{GitHub Actions} for automated \textbf{Azure Cloud} deployments.
+        \end{points}
+
+
+        \project{Software Development Intern}{Summer Internship}{May 2024-July 2024}{Zwilling Labs Private Limited}
+        \begin{points} 
+            \item Developed an IoT monitoring system with real-time event triggering using \textbf{Python}, \textbf{PostgreSQL}, and \textbf{TimescaleDB}
+            \item Designed schemas for \textbf{relational} and \textbf{time-series data}, optimizing storage and analysis for better performance
+            \item Implemented a event tracking system using \textbf{SQLite} for managing event triggers on IoT data and running events
+            \item Created a reusable \textbf{Svelte} table component with capabilities for sorting, filtering, and exporting data to CSV
+        \end{points}
+
+    \sectionHead{Publications}
+        \project{IsoSignVid2Aud: Sign Language Video to Audio Conversion}{Research Paper}{October 2025}{5th International Conference on AI-ML Systems 2025}
+        \begin{points}
+        \item Proposed an \textbf{end-to-end} framework converting \textbf{sign language} videos directly into speech without intermediate text.
+        \item Utilized \textbf{I3D network} for spatio-tempral feature extraction and \textbf{deconvolutions}-based spectrogram generation.
+        \item Designed a \textbf{temporal non-maximal suppression (NMS)} module for \textbf{real-time} isolated sign detection.
+        \item Achieved \textbf{78.67\%} Top-1 accuracy and intelligible audio quality (\textbf{PESQ$\approx$2.67}, \textbf{STOI$\approx$0.73}) on \textbf{WLASL-100} dataset.
+        \end{points}
+
+
+    \sectionHead{Technical Projects Undertaken}
+        \project{Musical Instruments Separation From Audio Using DNN}{Course Project}{Spring 2022}{Introduction to Machine Learning(CS419) | Prof. Abir De}
+        \begin{points}
+            \item Conducted \textbf{literature review} for the \textbf{separation} of \textbf{musical instruments} and \textbf{vocals} from audio samples
+            \item Acquired audio from \textbf{MUSDB-18} and \textbf{down-sampled} them from \textbf{44100 Hz} to \textbf{8192 Hz} following a research paper
+            \item Performed \textbf{Short Term Fourier Transform(STFT)} on both input audio and output audio to obtain \textbf{Spectrogram}
+            \item Implemented a \textbf{deep U-Net} for \textbf{Semantic Segmentation} of input \textbf{Spectrogram} to obtain output Spectrogram
+            % \item Performed \textbf{Inverse STFT} on output \textbf{Spectogram} to obtain audio with only \textbf{Musical Instruments} present.
+        \end{points}
+
+        \project{Joint Dictionary Learning for Color Image Demosaicing}{Course Project}{Spring 2023}{Advanced Image Processing (CS754) | Prof. Ajit Rajwade}
+        \begin{points}
+            \item Implemented a demosaicing algorithm in \textbf{MATLAB} using \textbf{Joint Dictionary Learning} without prior training data
+            \item Obtained initial demosaiced image estimate using \textbf{Gradient Corrected Bilinear Interpolation (GCBI)} algorithm
+            \item Divided image into patches, downsampled and mosaiced them to learn a \textbf{joint sparse demosaicing dictionary}
+            \item Achieved \textbf{6.67\% mean log PSNR increase} over GCBI-demosaiced images compared to ground truth images
+        \end{points}
+ 
+        \project{Machine Learning based Video Surveillance}{B.Tech Project}{Autumn 2024*}{Prof. Asim Tewari, NCAIR, IIT Bombay}
+        \begin{points}
+            \item Developed a system for person identification using \textbf{YOLOv8} and \textbf{DeepSort} for multi-object tracking in real-time
+            \item Extracted and stored important features such as \textbf{apparel colour} information from estimated pose by \textbf{MediaPipe}  
+            \item Built action recognition model by fine-tuning \textbf{ResNet18} model on the \textbf{Stanford40} Dataset achieving \textbf{85\%  accuracy}
+        \end{points}
+
+        \project{Robust Digital Image Watermarking}{Course Project}{Autumn 2023}{Fundamentals of Digital Image Processing (CS663) | Prof. Ajit Rajwade}
+        \begin{points}
+            \item Developed an Image Watermarking technique that embeds watermark in the \textbf{LSB space} to maintain \textbf{high fidelity}
+            \item Benchmarked the watermarking technique with Gaussian and salt \& pepper noise of varying strength on \textbf{SIPI} dataset
+            \item Achieved high quality image reconstruction and preservation with a \textbf{PSNR of 51.15} and an average \textbf{NCC of 80\%}
+        \end{points}
+        
+
+        \project{Cargo Bots : Swarm Robotics}{Institute Technical Summer Project}{May 2023 - July 2023}{Institute Technical Council (ITC) - IIT Bombay}
+        \begin{points}
+            \item Worked in a team of four to implement \textbf{Swarm Robotics} by building a group of \textbf{micro controller bots} that coordinates to collectively undertake a task of transporting cargo boxes, thereby simulating a \textbf{warehouse model}
+            \item Leveraged \textbf{ArUco markers} and an \textbf{overhead camera} to localize the bots and cargo boxes using \textbf{OpenCV}
+            \item Performed task planning and utilized \textbf{A* algorithm} for priority based path planning in order to ensure \textbf{optimal, non-intersecting paths} to complete the task as quickly as possible without collisions in \textbf{space and time frame}
+            \item Implemented \textbf{PID feedback control} and tuned its \textbf{parameters} to follow the path using \textbf{ESP32} micro-controller
+        \end{points}
+
+        \project{Credit Card Fraudulent Transaction Detection System}{Course Project}{Autumn 2022}{Programming for Data Science (DS203) | Prof. Amit Sethi}
+        \begin{points}
+            \item Sourced \textbf{Simulated Credit Card Transactions} dataset generated using \textbf{Sparkov data generation tool}
+            \item \textbf{Pre-processed} the data including transaction amount, merchant and user location, user history and other parameters
+            \item Used various classification methods like \textbf{Logistic Regression}, \textbf{Random Forest Classier} and \textbf{Neural Network}
+            \item Compared the classification methods and achieved $>$\textbf{99\%} accuracy using neural Networks and presented the results
+        \end{points}
+ 
+        \project{GAIA Data Analysis}{Krittika Summer Projects 3.0}{Jun 2022-Sep 2022}{Krittika - Astronomy Club of IIT Bombay}
+        \begin{points}
+            \item Extracted data from European Space Agency's \textbf{GAIA database} of more than 1.2 billion stars using \textbf{ADQL queries}
+            \item Analyzed the data of \textbf{40,000+ brightest stars} to study the various properties of stellar abundance of the Milky Way
+            \item Prepared various \textbf{graphs} and \textbf{H-R diagrams} to visualise various properties and their interrelations using \textbf{Matplotlib}
+            \item Drafted a comprehensive report detailing the work done, observations and results of the observations using \textbf{\LaTeX}
+        \end{points}
+        
+        %\project{Topology Optimization for Robotic Gripper}{Course Project}{Spring 2023}{Operations Modelling and Analysis (ME312) | Prof. Avinash Bhardwaj}
+        % \begin{points}
+        %     \item Developed \textbf{Python}-based framework using \textbf{FEniCS} for \textbf{topology optimization}, enhancing structural designs
+        %     \item Implemented \textbf{SIMP} algorithm for material distribution optimization, reducing usage by \textbf{50\%} maintaining integrity
+        %     \item Created visualization module with \textbf{pyvista} for \textbf{3D rendering}, enabling interpretation of optimization results
+        % \end{points}
+        
+        \project{Wifi-Controlled Bot}{XLR8}{Aug 2022-Sep 2022}{Electronics and Robotics Club - IIT Bombay}
+        \begin{points}
+            \item Made a bot which successfully completed the final track involving obstacles such as ramps, bridges, marbles and stairs
+            \item Worked in a team of 4 to design the \textbf{circuits} and assemble various mechanical and electrical components for the bot
+            \item Facilitated the use of \textbf{L239D} motor driver and used \textbf{differential drive mechanism} to execute smooth turns
+            \item Implemented the code for the wifi enabled micro-controller \textbf{ESP32}, to control the bot remotely using \textbf{Wi-Fi}
+        \end{points}
+
+        % \project{Path Planning and Navigation Subsystem}{Team Stride, IIT Bombay}{March 2023 - July 2023}{Student-run Tech Team building Quadruped Robots}
+        % \begin{points}
+        %     \item Programmed a computer vision algorithm using \textbf{OpenCV} to detect lanes out of a video feed from a camera facing the road ahead, mounted on a running vehicle using the \textbf{Hough Transform}
+        %     \item Spearheaded the development of motion planning and trajectory planning of the \textbf{Quadruped robot} in a simulated world with obstacles, using various algorithms like \textbf{A* and RRT*}
+        % \end{points}
+
+        \footer{* Represents ongoing projects.}
+
+    \sectionHead{Technical Skills}
+        \begin{tbl}
+            \row{Programming}{Python, C++, JavaScript, SQL}
+            \row{Libraries}{Numpy, Pandas, Scikit-Learn, Matplotlib, Keras, TensorFlow, OpenCV, FastAPI}
+            \row{Software}{Git, \LaTeX }
+            \row{Operating Systems}{Windows, Linux}
+        \end{tbl}
+        
+    \sectionHead{Key Courses Undertaken}
+        \begin{tbl}
+            \row{Data Science}{Programming for Data Science}
+            \row{Machine Learning}{Introduction to Machine Learning, Statistical Machine Learning, Deep Learning*}
+            \row{Image Processing}{Fundamentals of Digital Image Processing, Advanced Image Processing}
+            % \row{NLP}{Speech, Natural Language Processing and the Web*}
+            \row{Computer Science}{Optimization, Computer Networking, High Performance Scientific Computing*}
+            \row{Mathematics}{Statistical Design of Experiments, Probability I*, Introduction to Numerical Analysis}
+            \row{Online Courses}{Machine Learning Specialization from Stanford University}
+        \end{tbl}
+        
+        \footer{* Represents ongoing courses.}
+        
+    \sectionHead{Extracurricular}
+        \begin{points}
+            \item Mentored 5 students in \textbf{Computer Vision} for \textbf{Summer of Science 2024} program, MnP Club, IIT Bombay
+            \item Secured \textbf{Second position} in \textbf{Astromania-2022} quiz event conducted by \textbf{Krittika - Astronomy club}, IIT Bombay
+            \item Volunteered for a year in \textbf{Sustainable Social Development Department(SSD)} of \textbf{NSS, IIT Bombay}, wherein
+            \begin{points}
+                \item Prepared reports on Threats to Public Health, Global Warming, E-Waste, Drug usage and Mental Health 
+                \item Worked with \textbf{Hara-Jeevan} on solving the problem of irrigation in dry seasons and prepared report on the same
+                \item Secured \textbf{second position} in inter-department debate competition organized by \textbf{NSS, IIT Bombay}
+            \end{points}
+            \item Participated in \textbf{EnB Buzz 2021} organized by \textbf{Entrepreneurship cell}, IIT Bombay
+            \begin{points}
+                \item Formulated a strategy for the entry of \textbf{Power service providers} in the booming \textbf{EV sector} in India
+                \item Proposed a practical model for supply chain logistics of rechargeable batteries
+                \item \textbf{Pitched} the proposal to possible investors by making a comprehensive presentation
+            \end{points}
+            \item Participated in the \textbf{Rural-IT} quiz organized by \textbf{TCS} and \textbf{Govt. of Karnataka} and was selected for the state level
+        \end{points}
+\end{document}

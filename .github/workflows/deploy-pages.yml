@@ -1,11 +1,9 @@
 name: Deploy GitHub Pages
 
 on:
-  workflow_run:
-    workflows:
-      - Update blog index
-    types:
-      - completed
+  push:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -19,7 +17,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -28,14 +25,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Regenerate blog index
-        run: python scripts/build_blog_index.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

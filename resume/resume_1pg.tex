@@ -1,0 +1,81 @@
+\documentclass[20pt]{article}
+\usepackage{resume}
+
+
+\begin{document}
+  \header{Vighnesh Nayak}{vighneshnayak203@gmail.com}{+91 7975804453}{vighnesh-hareesh-nayak}{Kugelblitz25}
+
+  \sectionHead{Education}
+    \project{B.Tech with Honors in Mechanical Engineering}{CPI: 8.57/10}{2021-25}{Indian Institute of Technology, Bombay}
+      \begin{points}
+        \item Minor in \textbf{Artificial Intelligence and Data Science} from \textbf{C-MInDS} department.
+      \end{points}
+
+  \sectionHead{Technical Skills}
+    \begin{tbl}
+      \row{Programming}{Python, C++, JavaScript, SQL, Java}
+      \row{Libraries}{Numpy, Pandas, Scikit-Learn, Matplotlib, OpenCV, Springboot}
+      \row{Software}{Git, \LaTeX }
+      \row{Operating Systems}{Windows, Linux}
+    \end{tbl}
+
+  \sectionHead{Professional Experience}
+    \project{Associate Software Developer}{}{July 2025-Present}{BlueYonder Private Limited}
+      \begin{points} 
+        \item Developed \textbf{Spring Boot} REST APIs for paginated, multi-dimensional retrieval of supply-chain data from \textbf{Snowflake}.
+        \item Optimized query performance by replacing N+1 patterns with single dynamic join query using \textbf{JPA Criteria API}.
+        \item Built \textbf{multi-datasource} architecture with request-scoped \textbf{dynamic schema switching} for tenant-level isolation.
+        \item Orchestrated \textbf{CI/CD} pipelines using \textbf{Docker} and \textbf{GitHub Actions} for automated \textbf{Azure Cloud} deployments.
+      \end{points}
+
+    \project{Software Development Intern}{Summer Internship}{May 2024-July 2024}{Zwilling Labs Private Limited}
+      \begin{points} 
+        \item Developed an IoT monitoring system with real-time event triggering using \textbf{Python}, \textbf{PostgreSQL}, and \textbf{TimescaleDB}
+        \item Designed schemas for \textbf{relational} and \textbf{time-series data}, optimizing storage and analysis for better performance
+        \item Implemented a event tracking system using \textbf{SQLite} for managing event triggers on IoT data and running events
+      \end{points}
+
+  \sectionHead{Publications}
+    \project{IsoSignVid2Aud: Sign Language Video to Audio Conversion}{Research Paper}{October 2025}{5th International Conference on AI-ML Systems 2025}
+      \begin{points}
+        \item Proposed an \textbf{end-to-end} framework converting \textbf{sign language} videos directly into speech without intermediate text.
+        \item Utilized \textbf{I3D network} for spatio-tempral feature extraction and \textbf{deconvolutions}-based spectrogram generation.
+        \item Designed a \textbf{temporal non-maximal suppression (NMS)} module for \textbf{real-time} isolated sign detection.
+        \item Achieved \textbf{78.67\%} Top-1 accuracy and intelligible audio quality (\textbf{PESQ$\approx$2.67}, \textbf{STOI$\approx$0.73}) on \textbf{WLASL-100} dataset.
+      \end{points}
+
+
+  \sectionHead{Technical Projects Undertaken}
+    \project{Musical Instruments Separation From Audio Using DNN}{Course Project}{Spring 2022}{Introduction to Machine Learning(CS419) | Prof. Abir De}
+      \begin{points}
+        \item Acquired audio from \textbf{MUSDB-18} and \textbf{down-sampled} them from \textbf{44100 Hz} to \textbf{8192 Hz} following a research paper
+        \item Performed \textbf{Short Term Fourier Transform(STFT)} on both input audio and output audio to obtain \textbf{Spectrogram}
+        \item Implemented a \textbf{deep U-Net} for \textbf{Semantic Segmentation} of input \textbf{Spectrogram} to obtain output Spectrogram
+      \end{points}
+
+    \project{Terminal-Based Chess Engine}{Personal Project}{Jan 2026}{}
+      \begin{points}
+        \item Built a \textbf{Python} chess engine on a \textbf{bitboard-style 1D array} with \textbf{pin} resolution, \textbf{en passant} and \textbf{checkmate}
+        \item Accelerated \textbf{move generation} via pre-calculated \textbf{attack boards} with lazy updates and directional \textbf{pin detection}
+        \item Built a \textbf{FEN string} parser to load board states and an interactive \textbf{CLI} and \textbf{TKinter GUI} for human gameplay
+      \end{points}
+      
+    \project{Joint Dictionary Learning for Color Image Demosaicing}{Course Project}{Spring 2023}{Advanced Image Processing (CS754) | Prof. Ajit Rajwade}
+      \begin{points}
+        \item Implemented a demosaicing algorithm in \textbf{MATLAB} using \textbf{Joint Dictionary Learning} without prior training data
+        \item Enhanced \textbf{GCBI} baseline using a \textbf{joint sparse demosaicing dictionary} learned from mosaiced image patches
+        \item Achieved \textbf{6.67\% mean log PSNR increase} over GCBI-demosaiced images compared to ground truth images
+      \end{points}
+
+    \project{Cargo Bots : Swarm Robotics}{Institute Technical Summer Project}{May 2023 - July 2023}{Institute Technical Council (ITC) - IIT Bombay}
+      \begin{points}
+        \item Built \textbf{micro-controller bots} to transport cargo simulating a \textbf{warehouse model}; localized via \textbf{ArUco} and \textbf{OpenCV}
+        \item Implemented \textbf{A* path planning} for optimal collision-free routing and \textbf{PID feedback control} on \textbf{ESP32} controller
+      \end{points}
+      
+  \sectionHead{Extracurricular}
+    \begin{points}
+      \item Mentored 5 students in \textbf{Computer Vision} for \textbf{Summer of Science 2024} program, MnP Club, IIT Bombay
+      \item Secured \textbf{Second position} in \textbf{Astromania-2022} quiz event conducted by \textbf{Krittika - Astronomy club}, IIT Bombay
+    \end{points}
+\end{document}

@@ -1,0 +1,100 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}[2024/08/06 IITB Resume Template]
+\RequirePackage[a4paper,bottom = 6.4mm,left = 14.11mm,right = 14.11mm,top = 14.11mm]{geometry}
+\RequirePackage{amsmath}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage{titlesec}
+\RequirePackage{color}
+\RequirePackage{etoolbox}
+
+% Single accent color for both the name in the header and all section headings.
+% Change this one definition to retheme the entire resume.
+\definecolor{accentcolor}{RGB}{31, 78, 121}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{textcomp}
+
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+
+\renewcommand\labelitemi{\raisebox{0.4ex}{\tiny$\bullet$}}
+\renewcommand{\labelitemii}{$\cdot$}
+
+\ifPDFTeX
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%% Header %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=accentcolor}
+
+\newcommand{\header}[5]{%
+\begin{center}
+    {\fontsize{25 pt}{25 pt}\selectfont {\color{accentcolor}#1\normalsize}}\\[4pt]
+    {\small
+        \mbox{\href{mailto:#2}{#2}}
+        \enspace\textbf{|}\enspace
+        \mbox{\href{tel:#3}{#3}}
+        \enspace\textbf{|}\enspace
+        \mbox{\href{https://www.linkedin.com/in/#4}{#4}}
+        \enspace\textbf{|}\enspace
+        \mbox{\href{https://github.com/#5}{#5}}
+    }
+\end{center}
+\vspace{-6pt}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%% Time Format %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\prtime}[1]{\hfill{\sl \small #1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Section Heading %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\sectionHead}[1]{
+\vspace{-15pt}
+\section*{\LARGE \color{accentcolor}#1\xfilll[0pt]{0.5pt}}
+\vspace{-7pt}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Project Heading %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\project}[4]{
+  \underline{\text{\bf #1}\ifstrempty{#2}{}{ | #2}} \prtime{#3}\\
+  \vspace{-11pt}\\\ifstrempty{#4}{}{{\it #4 } \\}\vspace{-16pt}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Points %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newenvironment{points}{
+\begin{itemize}[itemsep = -0.5 mm, leftmargin=*]
+}{\end{itemize}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Table row %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\row}[2]{
+ \textbf{#1} & #2 \\
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Table %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newenvironment{tbl}{
+\begin{tabular}{p{3.5cm} p{13.5cm}}
+}{\end{tabular}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Footer Point %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\footer}[1]{
+\hfill{\small \it #1}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% Hfill %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\xfilll}[2][1ex]{
+\dimen0=#2\advance\dimen0 by #1
+\leaders\hrule height \dimen0 depth -#1\hfill}

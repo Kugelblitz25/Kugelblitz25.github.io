@@ -20,7 +20,8 @@ INDEX_LIST_PATTERN = re.compile(
 class BlogPost:
     filename: str
     title: str
-    modified: datetime
+    published: datetime
+    date_label: str
 
     @property
     def link(self) -> str:
@@ -49,19 +50,41 @@ def extract_title(path: Path) -> str:
     return friendly_title(path.stem)
 
 
+def extract_date(path: Path) -> tuple[datetime, str]:
+    content = path.read_text(encoding="utf-8")
+    match = re.search(
+        r'<p\b[^>]*\bclass=["\'][^"\']*\bbyline\b[^"\']*["\'][^>]*>(.*?)</p>',
+        content,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if match:
+        date_label = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+        date_label = re.sub(r"\s+", " ", date_label).strip()
+        for date_format in ("%B %Y", "%b %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(date_label, date_format), date_label
+            except ValueError:
+                continue
+
+    modified = datetime.fromtimestamp(path.stat().st_mtime)
+    return modified, f"{modified:%b %d, %Y}"
+
+
 def read_posts() -> list[BlogPost]:
     posts: list[BlogPost] = []
     for path in BLOGS_DIR.glob("*.html"):
         if path.name == OUTPUT_PATH.name:
             continue
+        published, date_label = extract_date(path)
         posts.append(
             BlogPost(
                 filename=path.name,
                 title=extract_title(path),
-                modified=datetime.fromtimestamp(path.stat().st_mtime),
+                published=published,
+                date_label=date_label,
             )
         )
-    posts.sort(key=lambda post: (post.modified, post.title.lower()), reverse=True)
+    posts.sort(key=lambda post: (post.published, post.title.lower()), reverse=True)
     return posts
 
 
@@ -70,7 +93,7 @@ def render(posts: list[BlogPost]) -> str:
     for post in posts:
         items.append(f"""        <li class="archive-item">
                     <a class="archive-card" href="{html.escape(post.link)}">
-                        <span class="archive-meta">{post.modified:%b %d, %Y}</span>
+                        <span class="archive-meta">{html.escape(post.date_label)}</span>
                         <span class="archive-title">{html.escape(post.title)}</span>
                         <span class="archive-link">Read article</span>
           </a>
