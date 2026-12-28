@@ -21,10 +21,10 @@
     \sectionHead{Professional Experience}
         \project{Associate Software Developer}{Full Time}{July 2025-Present}{BlueYonder Private Limited}
         \begin{points} 
-            \item Developed \textbf{Spring Boot} REST APIs for paginated, multi-dimensional retrieval of supply-chain data from \textbf{Snowflake}.
-            \item Optimized query performance by replacing N+1 patterns with single dynamic join query using \textbf{JPA Criteria API}.
-            \item Built \textbf{multi-datasource} architecture with request-scoped \textbf{dynamic schema switching} for tenant-level isolation.
-            \item Orchestrated \textbf{CI/CD} pipelines using \textbf{Docker} and \textbf{GitHub Actions} for automated \textbf{Azure Cloud} deployments.
+            \item Built a \textbf{7-phase cleanup saga} across \textbf{PostgreSQL} and \textbf{Snowflake}, with persisted status and compensating rollback.
+            \item Built asynchronous publishing workflows with request tracking, idempotency, batch writes, and \textbf{N+1 query fixes}.
+            \item Built \textbf{GitHub Actions CI/CD} with environment matrices, regional deploys, security scans, and tag-gated releases.
+            \item Added gateway \textbf{OAuth2}, \textbf{Actuator} health/metrics, structured logs, \textbf{APIM} sync, and service configuration.
         \end{points}
 
 
@@ -128,9 +128,10 @@
 
     \sectionHead{Technical Skills}
         \begin{tbl}
-            \row{Programming}{Python, C++, JavaScript, SQL}
-            \row{Libraries}{Numpy, Pandas, Scikit-Learn, Matplotlib, Keras, TensorFlow, OpenCV, FastAPI}
-            \row{Software}{Git, \LaTeX }
+            \row{Programming}{Python, C++, JavaScript, SQL, Java}
+            \row{Libraries}{Numpy, Pandas, Scikit-Learn, Matplotlib, Keras, TensorFlow, OpenCV, FastAPI, Spring Boot}
+            \row{Databases}{PostgreSQL, Snowflake}
+            \row{Tools \& Platforms}{Git, \LaTeX, Docker, GitHub Actions, Gradle, Azure}
             \row{Operating Systems}{Windows, Linux}
         \end{tbl}
         
