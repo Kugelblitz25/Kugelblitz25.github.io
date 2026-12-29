@@ -63,7 +63,7 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes texlive-latex-extra
+          sudo apt-get install --no-install-recommends --yes texlive-latex-extra lmodern
 
       - name: Set a reproducible PDF timestamp
         run: echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct "$GITHUB_SHA")" >> "$GITHUB_ENV"
