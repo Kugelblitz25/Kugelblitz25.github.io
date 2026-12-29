@@ -11,6 +11,7 @@ on:
         options:
           - two-page
           - one-page
+          - both
       commit_pdf:
         description: Commit the generated PDF after reviewing the artifact
         required: true
@@ -29,41 +30,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      pdf_file: ${{ steps.variant.outputs.pdf_file }}
-      artifact_name: ${{ steps.variant.outputs.artifact_name }}
     steps:
       - name: Check out the selected revision
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
 
-      - name: Select resume variant
-        id: variant
-        env:
-          RESUME_VARIANT: ${{ inputs.resume_variant }}
-        run: |
-          case "$RESUME_VARIANT" in
-            two-page)
-              echo "tex_file=resume.tex" >> "$GITHUB_OUTPUT"
-              echo "pdf_file=resume.pdf" >> "$GITHUB_OUTPUT"
-              echo "artifact_name=resume-two-page-pdf" >> "$GITHUB_OUTPUT"
-              ;;
-            one-page)
-              echo "tex_file=resume_1pg.tex" >> "$GITHUB_OUTPUT"
-              echo "pdf_file=resume_1pg.pdf" >> "$GITHUB_OUTPUT"
-              echo "artifact_name=resume-one-page-pdf" >> "$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "::error::Unsupported resume variant."
-              exit 1
-              ;;
-          esac
-
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes texlive-latex-extra
+          sudo apt-get install --no-install-recommends --yes texlive-latex-extra lmodern
 
       - name: Set a reproducible PDF timestamp
         run: echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct "$GITHUB_SHA")" >> "$GITHUB_ENV"
@@ -71,25 +47,46 @@ jobs:
       - name: Compile resume
         working-directory: resume
         env:
-          TEX_FILE: ${{ steps.variant.outputs.tex_file }}
+          RESUME_VARIANT: ${{ inputs.resume_variant }}
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$TEX_FILE"
-          test -s "${TEX_FILE%.tex}.pdf"
+          case "$RESUME_VARIANT" in
+            two-page) sources=(resume.tex) ;;
+            one-page) sources=(resume_1pg.tex) ;;
+            both) sources=(resume.tex resume_1pg.tex) ;;
+            *)
+              echo "::error::Unsupported resume variant."
+              exit 1
+              ;;
+          esac
+          for source in "${sources[@]}"; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$source"
+            test -s "${source%.tex}.pdf"
+          done
 
-      - name: Upload generated PDF
+      - name: Upload two-page PDF
+        if: inputs.resume_variant == 'two-page' || inputs.resume_variant == 'both'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.variant.outputs.artifact_name }}
-          path: resume/${{ steps.variant.outputs.pdf_file }}
+          name: resume-two-page-pdf
+          path: resume/resume.pdf
           if-no-files-found: error
           retention-days: 7
 
-  commit-pdf:
-    if: inputs.commit_pdf && github.ref_type == 'branch'
+      - name: Upload one-page PDF
+        if: inputs.resume_variant == 'one-page' || inputs.resume_variant == 'both'
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-one-page-pdf
+          path: resume/resume_1pg.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  commit-two-page:
+    if: inputs.commit_pdf && github.ref_type == 'branch' && (inputs.resume_variant == 'two-page' || inputs.resume_variant == 'both')
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: resume-pdf-commit
+      name: resume-two-page-commit
     permissions:
       contents: write
     steps:
@@ -97,51 +94,43 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+          fetch-depth: 0
 
-      - name: Download generated PDF
+      - name: Download two-page PDF
         uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.build.outputs.artifact_name }}
+          name: resume-two-page-pdf
           path: resume
 
       - name: Commit PDF if changed
         env:
           EVENT_SHA: ${{ github.sha }}
-          PDF_FILE: ${{ needs.build.outputs.pdf_file }}
           RESUME_VARIANT: ${{ inputs.resume_variant }}
-        run: |
-          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
-            echo "::error::PDF commits are only supported for branch refs."
-            exit 1
-          fi
+          PDF_PATH: resume/resume.pdf
+        run: bash .github/scripts/commit-resume-pdf.sh
 
-          case "$RESUME_VARIANT:$PDF_FILE" in
-            two-page:resume.pdf|one-page:resume_1pg.pdf)
-              ;;
-            *)
-              echo "::error::Resume variant does not match the selected PDF path."
-              exit 1
-              ;;
-          esac
-
-          if [[ "$(git rev-parse HEAD)" != "$EVENT_SHA" ]]; then
-            echo "::error::The selected branch moved after dispatch; rerun the workflow against its current head."
-            exit 1
-          fi
-
-          git add -- "resume/$PDF_FILE"
-          if git diff --cached --quiet -- "resume/$PDF_FILE"; then
-            echo "Generated PDF matches the tracked file; no commit is needed."
-            exit 0
-          fi
-
-          expected_path="resume/$PDF_FILE"
-          if [[ "$(git diff --cached --name-only)" != "$expected_path" ]]; then
-            echo "::error::Refusing to commit paths other than $expected_path."
-            exit 1
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update ${RESUME_VARIANT} resume PDF"
-          git push origin "HEAD:${GITHUB_REF}"
+  commit-one-page:
+    if: inputs.commit_pdf && github.ref_type == 'branch' && (inputs.resume_variant == 'one-page' || inputs.resume_variant == 'both')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: resume-one-page-commit
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Download one-page PDF
+        uses: actions/download-artifact@v4
+        with:
+          name: resume-one-page-pdf
+          path: resume
+      - name: Commit PDF if changed
+        env:
+          EVENT_SHA: ${{ github.sha }}
+          RESUME_VARIANT: ${{ inputs.resume_variant }}
+          PDF_PATH: resume/resume_1pg.pdf
+        run: bash .github/scripts/commit-resume-pdf.sh
